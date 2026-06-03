@@ -1,9 +1,9 @@
 {
-  "name": "serve-here",
+  "name": "@lowdep/serve-here",
   "version": "1.0.0",
   "description": "Zero-dependency static file server — directory listings, correct MIME types, range requests, SPA mode",
   "bin": {
-    "serve-here": "./bin/serve-here.js"
+    "serve-here": "bin/serve-here.js"
   },
   "keywords": [
     "static",
@@ -29,8 +29,18 @@
   "engines": {
     "node": ">=14"
   },
+  "files": [
+    "bin/"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rushabh5000/serve-here"
+    "url": "git+https://github.com/Rushabh5000/serve-here.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rushabh5000/serve-here/issues"
+  },
+  "homepage": "https://github.com/Rushabh5000/serve-here#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
