@@ -1,5 +1,8 @@
 # serve-here
 
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![Node](https://img.shields.io/badge/node-%3E%3D14-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
+
 A zero-dependency static file server for the current directory. Correct MIME types, directory listings, HTTP **range requests** (so video/audio seeking and resumable downloads actually work), path-traversal protection, and an SPA fallback mode.
 
 `http-server` and `serve` both pull in dependency trees. Python's `http.server` gets MIME types wrong and doesn't support range requests. `serve-here` is one file with none of those problems.
@@ -84,3 +87,19 @@ The **Network** URL means you can open the site on your phone or another machine
 ## License
 
 MIT
+
+---
+
+## Keywords
+
+`static server` · `http server` · `serve files` · `http-server alternative` · `serve alternative` · `local web server` · `range requests` · `spa server` · `zero dependencies` · `cli`
+
+---
+
+<div align="center">
+
+**Built to solve, shared to help — Rushabh Shah 🛠️✨**
+
+<sub>One of 40+ zero-dependency developer CLI tools — no <code>node_modules</code>, ever.</sub>
+
+</div>

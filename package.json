@@ -13,11 +13,22 @@
     "file-server",
     "spa",
     "cli",
-    "zero-dependencies"
+    "zero-dependencies",
+    "static server",
+    "http server",
+    "serve files",
+    "http-server alternative",
+    "serve alternative",
+    "local web server",
+    "range requests",
+    "spa server",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",
-  "engines": { "node": ">=14" },
+  "engines": {
+    "node": ">=14"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rushabh5000/serve-here"
