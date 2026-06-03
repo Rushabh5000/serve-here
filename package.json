@@ -1,0 +1,25 @@
+{
+  "name": "serve-here",
+  "version": "1.0.0",
+  "description": "Zero-dependency static file server — directory listings, correct MIME types, range requests, SPA mode",
+  "bin": {
+    "serve-here": "./bin/serve-here.js"
+  },
+  "keywords": [
+    "static",
+    "server",
+    "http-server",
+    "serve",
+    "file-server",
+    "spa",
+    "cli",
+    "zero-dependencies"
+  ],
+  "author": "Rushabh Shah",
+  "license": "MIT",
+  "engines": { "node": ">=14" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rushabh5000/serve-here"
+  }
+}
