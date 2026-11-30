@@ -81,14 +81,21 @@ function dirListingHtml(urlPath, entries) {
 }
 
 // ─── Path safety ──────────────────────────────────────────────────────────────
-function resolveSafe(rootDir, urlPath) {
+function resolveSafe(rootDir, realRoot, urlPath) {
   let decoded;
   try { decoded = decodeURIComponent(urlPath.split('?')[0]); } catch { return null; }
+  // Null-byte guard — prevents crashes and C-string truncation tricks
+  if (decoded.includes('\0')) return null;
   const full = path.join(rootDir, decoded);
   const rel  = path.relative(rootDir, full);
-  // Reject traversal outside root
-  if (rel.startsWith('..') || path.isAbsolute(rel) && !full.startsWith(rootDir)) return null;
-  if (!full.startsWith(rootDir)) return null;
+  // Lexical containment check
+  if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+  if (full !== rootDir && !full.startsWith(rootDir + path.sep)) return null;
+  // Symlink escape check — resolve the real path and re-verify containment
+  try {
+    const realFull = fs.realpathSync(full);
+    if (realFull !== realRoot && !realFull.startsWith(realRoot + path.sep)) return null;
+  } catch { /* path doesn't exist — lexical check is sufficient; stat returns 404 */ }
   return full;
 }
 
@@ -161,6 +168,9 @@ const quiet     = hasFlag('--quiet');
 if (!fs.existsSync(rootDir) || !fs.statSync(rootDir).isDirectory()) {
   console.error(red(`\nNot a directory: ${rootDir}\n`)); process.exit(1);
 }
+// Resolve root symlinks once at startup for the symlink-escape check
+let realRoot;
+try { realRoot = fs.realpathSync(rootDir); } catch { realRoot = rootDir; }
 
 // ─── Request handler ──────────────────────────────────────────────────────────
 function logReq(status, method, url, ms) {
@@ -187,7 +197,7 @@ const server = http.createServer((req, res) => {
     send(res, 405, { 'Content-Type': 'text/plain' }, 'Method Not Allowed'); return done(405);
   }
 
-  let target = resolveSafe(rootDir, req.url);
+  let target = resolveSafe(rootDir, realRoot, req.url);
   if (target === null) { send(res, 403, { 'Content-Type': 'text/plain' }, 'Forbidden'); return done(403); }
 
   fs.stat(target, (err, st) => {

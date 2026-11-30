@@ -1,6 +1,6 @@
 {
   "name": "@lowdep/serve-here",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency static file server — directory listings, correct MIME types, range requests, SPA mode",
   "bin": {
     "serve-here": "bin/serve-here.js"
