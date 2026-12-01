@@ -229,6 +229,16 @@ const server = http.createServer((req, res) => {
   });
 
   function serveFile(filePath) {
+    // Symlink-escape guard: re-verify real path for every serveFile() call
+    // (index.html and SPA-fallback paths bypass resolveSafe(), so we re-check here)
+    try {
+      const realFull = fs.realpathSync(filePath);
+      if (realFull !== realRoot && !realFull.startsWith(realRoot + path.sep)) {
+        send(res, 403, { 'Content-Type': 'text/plain' }, 'Forbidden');
+        return done(403);
+      }
+    } catch { /* file doesn't exist yet — fs.stat below will return the error */ }
+
     fs.stat(filePath, (err, st) => {
       if (err) return serveMissing();
       const mime = mimeFor(filePath);
